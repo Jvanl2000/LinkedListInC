@@ -1,0 +1,19 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/cpp
+{
+	"name": "C++",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"forwardPorts": [6080],
+	"portsAttributes": {
+    "6080": {
+      "label": "Desktop",
+      "onAutoForward": "openBrowser"
+    },
+    "otherPorts": {
+      "onAutoForward": "ignore"
+    }
+  },
+  "postStartCommand": "supervisord -c /etc/supervisor/conf.d/supervisord-novnc.conf"
+}
